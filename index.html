@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Overload</title>
+<meta name="description" content="A workout, food and body weight tracker that lives on your phone.">
+<meta name="theme-color" content="#17212c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Overload">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/chart.umd.min.js" defer></script>
+<script src="figure.js" defer></script>
+<script src="exercises.js" defer></script>
+<script src="nutrition.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="view" tabindex="-1" class="wrap" style="padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(180px + env(safe-area-inset-bottom))">
+  <noscript>Overload needs JavaScript to run.</noscript>
+</main>
+
+<div class="fixed inset-x-0 bottom-0 z-20">
+  <div id="toast" role="status" aria-live="polite" class="wrap pointer-events-none mb-2"></div>
+  <div id="timer" class="wrap mb-2" hidden></div>
+  <nav aria-label="Main" class="border-t border-line/40 bg-panel" style="padding-bottom:env(safe-area-inset-bottom)">
+    <div class="mx-auto grid max-w-[520px] grid-cols-4" id="nav"></div>
+  </nav>
+</div>
+
+<dialog id="sheet" class="sheet"></dialog>
+<input id="file-import" type="file" accept="application/json,.json" hidden>
+<input id="file-picture" type="file" accept="image/*" hidden>
+</body>
+</html>

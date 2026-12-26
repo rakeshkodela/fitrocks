@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --c-floor: 23 33 44; --c-panel: 34 48 63; --c-raised: 47 64 83; --c-line: 100 122 146;
+    --c-ink: 244 247 250; --c-soft: 176 190 206; --c-act: 244 247 250; --c-onact: 23 33 44;
+    --c-good: 84 207 138; --c-ongood: 10 40 24; --c-bad: 255 143 143;
+    --panel: rgb(var(--c-panel)); --fig: #dfe6ee; --fig-far: #8796a8; --gear: #8a9bb0; --gear-2: #4d6078;
+    --Chest: #ec5b63; --Back: #5a9bf5; --Legs: #f2c230; --Shoulders: #3dbb75; --Arms: #f1904a; --Core: #b093f7;
+  }
+  :root[data-theme=light] {
+    color-scheme: light;
+    --c-floor: 238 242 246; --c-panel: 255 255 255; --c-raised: 221 229 237; --c-line: 125 141 158;
+    --c-ink: 23 33 44; --c-soft: 77 93 110; --c-act: 23 33 44; --c-onact: 255 255 255;
+    --c-good: 22 122 69; --c-ongood: 255 255 255; --c-bad: 180 35 45;
+    --fig: #33465a; --fig-far: #8fa0b2; --gear: #90a1b3; --gear-2: #bcc9d6;
+    --Chest: #dd3f49; --Back: #2f78dd; --Legs: #dba400; --Shoulders: #23a05c; --Arms: #e5752a; --Core: #8a66e8;
+  }
+  html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  body { @apply bg-floor text-ink font-sans antialiased; }
+  h1, h2 { font-stretch: 112%; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+  button, input, select, a { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid rgb(var(--c-ink)); outline-offset: 2px; }
+  main:focus { outline: none; }
+  input[type=date] { min-height: 48px; -webkit-appearance: none; appearance: none; text-align: left; }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[520px] px-4; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-5 text-base font-semibold active:scale-[.98]; }
+  .btn-main { @apply btn bg-act text-onact; }
+  .btn-soft { @apply btn bg-raised text-ink; }
+  .btn-bad { @apply btn text-bad; }
+  .icon-btn { @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-ink active:bg-raised; }
+  .chip { @apply inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-medium text-soft; }
+  .chip[aria-pressed=true] { @apply bg-act font-semibold text-onact; }
+  .seg { @apply flex rounded-xl bg-raised p-1; }
+  .seg button { @apply min-h-[44px] min-w-[52px] flex-1 rounded-lg px-3 text-[15px] font-medium text-soft; }
+  .seg button[aria-pressed=true] { @apply bg-act font-semibold text-onact; }
+  .field { @apply min-h-[48px] w-full rounded-xl border border-line bg-floor px-3 text-[17px] text-ink; }
+  .num { @apply field px-1 text-center text-xl font-semibold; font-variant-numeric: tabular-nums; }
+  .num::placeholder { @apply font-normal; color: rgb(var(--c-soft) / .75); }
+  .setrow { display: grid; grid-template-columns: 20px 72px minmax(0,1fr) minmax(0,1fr) 48px; gap: 8px; align-items: center; }
+  .tick { @apply flex h-12 w-12 items-center justify-center rounded-xl border-2 border-line text-transparent; }
+  .tick[aria-checked=true] { @apply border-good bg-good text-ongood; }
+  .setrow.is-done .num { @apply border-transparent bg-transparent; }
+  .plate-dot { @apply inline-block h-3 w-3 shrink-0 rounded-full; box-shadow: inset 0 0 0 3px var(--dot); }
+  dialog.sheet { @apply m-0 mx-auto mt-auto max-h-[88dvh] w-full max-w-[520px] overflow-y-auto rounded-t-3xl bg-panel p-5 text-ink; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+  dialog.sheet[open] { animation: up .22s cubic-bezier(.2,.8,.2,1); }
+  dialog::backdrop { background: rgb(8 14 20 / .6); }
+}
+.tnum { font-variant-numeric: tabular-nums; }
+.noscroll::-webkit-scrollbar { display: none; } .noscroll { scrollbar-width: none; }
+.picture { @apply flex items-center justify-center overflow-hidden bg-panel; }
+.picture svg { width: 100%; height: 100%; } .picture img { width: 100%; height: 100%; object-fit: cover; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
